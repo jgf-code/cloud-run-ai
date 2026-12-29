@@ -1,3 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+.venv/
 __pycache__/
 *.py[cod]
 *.tfstate
@@ -17,22 +24,30 @@ uv.lock
 .venv
 env/
 venv/
-ENV/
-env.bak/
-venv.bak/
+.python-version
 
-# Spyder project settings
-.spyderproject
-.spyproject
+# UV
+uv.lock
+.uv/
 
-# Rope project settings
-.ropeproject
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+.terraform.lock.hcl
 
-# mkdocs documentation
-/site
+# OS
+.DS_Store
+Thumbs.db
 
-# mypy
+# Tooling
+.idea/
+.vscode/
 .mypy_cache/
+.pytest_cache/
+
 .dmypy.json
 dmypy.json
 
