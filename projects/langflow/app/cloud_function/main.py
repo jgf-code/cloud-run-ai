@@ -36,4 +36,6 @@ def handle(request: Any):
         timeout=30,
     )
 
-    return (response.content, response.status_code, dict(response.headers))
+    excluded_headers = {"content-encoding", "content-length", "transfer-encoding", "connection"}
+    filtered_headers = {k: v for k, v in response.headers.items() if k.lower() not in excluded_headers}
+    return (response.content, response.status_code, filtered_headers)
