@@ -1,55 +1,56 @@
-[build-system]
-requires = ["hatchling>=1.21.0"]
-build-backend = "hatchling.build"
-
 [project]
 name = "cloud-run-ai"
 version = "0.1.0"
-description = "Infrastructure-as-code and deployment automation for GCP Cloud Run and Cloud Functions across N8N and LangFlow projects."
-readme = "README.md"
+description = "Scaffold for deploying N8N and Lang Flow to GCP using Terraform"
 requires-python = ">=3.11"
+readme = "README.md"
 authors = [
-  { name = "Cloud Run Automation" }
+  { name = "Cloud Run AI Team", email = "devnull@example.com" }
 ]
 dependencies = [
-  "click>=8.1.7",
-  "google-api-python-client>=2.130.0",
-  "google-auth>=2.29.0",
-  "google-cloud-secret-manager>=2.18.0",
-  "google-cloud-storage>=2.14.0",
-  "python-dotenv>=1.0.1"
+  "google-api-python-client>=2.127.0",
+  "google-cloud-functions>=1.13.4",
+  "google-cloud-run>=0.6.4",
+  "google-cloud-secret-manager>=2.18.2",
+  "python-dotenv>=1.0.1",
+  "rich>=13.7.1"
 ]
 
 [project.optional-dependencies]
 dev = [
-  "ruff>=0.4.10"
+  "ruff>=0.5.0",
+  "pre-commit>=3.7.1"
 ]
 
-[project.urls]
-Homepage = "https://cloud.google.com/run"
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
 
 [tool.uv]
-index-url = "https://pypi.org/simple"
-dev-dependencies = [
-  "ruff>=0.4.10"
-]
+development-dependencies = ["ruff>=0.5.0", "pre-commit>=3.7.1"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
-select = [
-  "E",
-  "F",
-  "I",
-  "B"
+src = ["scripts"]
+exclude = [
+  ".git",
+  "__pycache__",
+  "build",
+  "dist"
 ]
-ignore = []
 
-[tool.ruff.per-file-ignores]
-"tests/*" = ["D"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "Q"]
+ignore = ["E203", "E266", "E501"]
 
-[tool.ruff.lint.isort]
-known-first-party = ["cloud_run_ai"]
+[tool.ruff.lint.per-file-ignores]
+"scripts/__init__.py" = ["F401"]
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/cloud_run_ai"]
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
+
+[tool.setuptools.packages.find]
+where = ["scripts"]

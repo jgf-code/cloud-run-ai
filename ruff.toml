@@ -1,8 +1,13 @@
-line-length = 100
-target-version = "py311"
-
 [lint]
-select = ["E", "F", "I", "B"]
+select = ["E", "F", "I", "N", "UP", "B", "Q"]
+ignore = ["E203", "E266", "E501"]
 
 [lint.isort]
-known-first-party = ["cloud_run_ai"]
+known-first-party = ["scripts","cloud_run_ai"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+line-length = 100
+target-version = "py311"
