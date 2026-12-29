@@ -1,5 +1,8 @@
 # Python
 __pycache__/
+*.pyc
+.venv/
+.env
 *.py[cod]
 *.pyo
 *.pyd
@@ -34,6 +37,10 @@ uv.lock
 .terraform/
 *.tfstate
 *.tfstate.*
+.terraform.lock.hcl
+
+# UV
+uv.lock
 crash.log
 *.tfvars
 .terraform.lock.hcl
@@ -86,12 +93,8 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
-# Cursor
-#  Cursor is an AI-powered code editor. `.cursorignore` specifies files/directories to
-#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
-#  refer to https://docs.cursor.com/context/ignore-files
-.cursorignore
-.cursorindexingignore
+# Misc
+.DS_Store
 
 # Marimo
 marimo/_static/

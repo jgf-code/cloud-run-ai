@@ -1,4 +1,17 @@
 [lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "UP",
+  "B"
+]
+ignore = [
+  "E501"
+]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]
 select = ["E", "F", "I", "N", "UP", "B", "Q"]
 ignore = ["E203", "E266", "E501"]
 
